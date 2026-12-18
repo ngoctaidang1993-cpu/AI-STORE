@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Index Pro — Tổng hợp Công cụ & Chi phí Đăng ký AI (12/2026)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { font-family: 'Inter', system-ui, -apple-system, sans-serif; scroll-behavior: smooth; }
+    .glass-nav { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-white text-slate-900 dark:bg-[#0B0D12] dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 glass-nav bg-white/95 dark:bg-[#0B0D12]/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 shrink-0 focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="text-left leading-tight">
+          <span class="block text-sm font-bold tracking-tight">AI Index <span class="text-indigo-500 dark:text-indigo-400">Pro</span></span>
+          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 font-medium">Cập nhật 12/2026</span>
+        </div>
+      </button>
+
+      <!-- Desktop Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-900/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-800" aria-label="Điều hướng chính">
+        <button data-tab="directory" type="button" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">Khám phá</button>
+        <button data-tab="compare" type="button" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+          So sánh <span id="navCompareBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-bold">3</span>
+        </button>
+        <button data-tab="calculator" type="button" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+          Dự toán Stack <span id="navStackBadge" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-bold">2</span>
+        </button>
+        <button data-tab="analytics" type="button" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">Biểu đồ giá</button>
+      </nav>
+
+      <!-- Global Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Currency Toggle -->
+        <div class="flex items-center bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-800" role="group" aria-label="Đơn vị tiền tệ">
+          <button id="currUSD" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all">USD</button>
+          <button id="currVND" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all">VND</button>
+        </div>
+        <!-- Billing Toggle (hidden on narrow mobile, shown in sub-bar) -->
+        <div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-800" role="group" aria-label="Chu kỳ thanh toán">
+          <button id="billMonthly" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all">Tháng</button>
+          <button id="billAnnual" type="button" class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all">Năm</button>
+        </div>
+        <!-- Theme Toggle -->
+        <button id="themeToggle" type="button" title="Đổi giao diện Sáng / Tối" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Đổi giao diện sáng tối">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-600"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Strip -->
+    <div class="md:hidden border-t border-slate-200/70 dark:border-slate-800/70 px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <button data-tab="directory" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0">Khám phá</button>
+      <button data-tab="compare" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0">So sánh (<span id="mobCompareCount">3</span>)</button>
+      <button data-tab="calculator" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0">Dự toán (<span id="mobStackCount">2</span>)</button>
+      <button data-tab="analytics" type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0">Biểu đồ</button>
+      <div class="ml-auto flex sm:hidden items-center bg-slate-100 dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-800 shrink-0">
+        <button id="billMonthlyMob" type="button" class="px-2 py-1 text-[10px] font-semibold rounded transition-all">Tháng</button>
+        <button id="billAnnualMob" type="button" class="px-2 py-1 text-[10px] font-semibold rounded transition-all">Năm</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Compact Hero Banner -->
+    <section class="mb-7">
+      <div class="relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-slate-800/90 bg-gradient-to-br from-white via-slate-50/70 to-indigo-50/40 dark:bg-gradient-to-br dark:from-[#121622] dark:via-[#111520] dark:to-[#0E121B] p-6 sm:p-8 shadow-sm">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+        <div class="relative flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200/70 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-xs font-medium mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Dữ liệu giá kiểm chứng tháng 12/2026 • Quy đổi USD/VND trực tiếp
+            </div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+              Danh bạ & Bảng giá <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-cyan-400">Công cụ AI</span> hàng đầu
+            </h1>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              Tra cứu công dụng thực tế, so sánh các gói đăng ký cá nhân đến chuyên nghiệp và tính toán chi phí bộ công cụ AI (Stack) tối ưu cho công việc của bạn.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <button id="heroCompareBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+              <i data-lucide="columns-3" class="w-4 h-4"></i> So sánh ngay
+            </button>
+            <button id="heroExportBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-semibold transition-colors">
+              <i data-lucide="download" class="w-4 h-4"></i> Xuất CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div id="kpiStrip" class="relative mt-6 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: DIRECTORY -->
+    <section id="view-directory" class="view-panel">
+      <!-- Search & Filter Bar -->
+      <div class="mb-6 space-y-4">
+        <div class="flex flex-col lg:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="searchInput" type="text" placeholder="Tìm tên AI, hãng, mô hình (VD: Claude, GPT-6, Cursor, Video, giọng nói...)"
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121622] text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all" />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" aria-label="Xóa tìm kiếm">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap gap-2.5">
+            <select id="priceFilter" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121622] text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              <option value="all">Mọi mức giá</option>
+              <option value="free">Có bản miễn phí / $0</option>
+              <option value="under15">Gói trả phí dưới $15/th</option>
+              <option value="15to35">Gói trả phí $15 – $35/th</option>
+              <option value="over35">Chuyên nghiệp / Max (>$35)</option>
+            </select>
+            <select id="sortSelect" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121622] text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              <option value="featured">Sắp xếp: Nổi bật</option>
+              <option value="priceAsc">Giá khởi điểm: Thấp → Cao</option>
+              <option value="priceDesc">Giá khởi điểm: Cao → Thấp</option>
+              <option value="nameAsc">Tên: A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Result Meta -->
+      <div class="flex items-center justify-between mb-4 text-xs text-slate-500 dark:text-slate-400">
+        <span id="resultCount">Đang hiển thị 15 công cụ AI</span>
+        <span id="billingNote">Hiển thị giá thanh toán theo tháng</span>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/30">
+        <i data-lucide="search-x" class="w-10 h-10 mx-auto text-slate-400 mb-3"></i>
+        <p class="text-sm font-semibold">Không tìm thấy công cụ AI phù hợp</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Thử bỏ bớt bộ lọc hoặc nhập từ khóa khác.</p>
+        <button id="resetFiltersBtn" type="button" class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors">Đặt lại bộ lọc</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: COMPARE MATRIX -->
+    <section id="view-compare" class="view-panel hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">So sánh chi tiết công cụ AI</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Chọn tối đa 4 công cụ để đặt cạnh nhau và đối chiếu gói cước, tính năng, giới hạn.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-preset-compare="llm" type="button" class="preset-cmp-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 transition-colors">Bộ LLM</button>
+          <button data-preset-compare="code" type="button" class="preset-cmp-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 transition-colors">Bộ Lập trình</button>
+          <button data-preset-compare="creative" type="button" class="preset-cmp-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 transition-colors">Bộ Sáng tạo</button>
+          <button id="clearCompareBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">Xóa hết</button>
+        </div>
+      </div>
+
+      <!-- Add Tool Selector -->
+      <div class="mb-5 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+        <select id="addCompareSelect" class="flex-1 max-w-md px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121622] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"></select>
+        <button id="addCompareBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i> Thêm vào bảng so sánh
+        </button>
+      </div>
+
+      <div id="compareContainer" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111520] overflow-x-auto shadow-sm"></div>
+    </section>
+
+    <!-- VIEW 3: STACK BUDGET CALCULATOR -->
+    <section id="view-calculator" class="view-panel hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">Dự toán chi phí AI Stack</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Chọn công cụ, gói cước và số lượng thành viên để tính ngân sách hàng tháng và hàng năm.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-preset-stack="solo" type="button" class="preset-stk-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 transition-colors">Cá nhân cơ bản</button>
+          <button data-preset-stack="dev" type="button" class="preset-stk-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 transition-colors">Lập trình viên Pro</button>
+          <button data-preset-stack="creator" type="button" class="preset-stk-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 transition-colors">Content Creator</button>
+          <button data-preset-stack="team" type="button" class="preset-stk-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 transition-colors">Team 5 người</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left: Tool Picker List -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111520] overflow-hidden shadow-sm">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <span class="text-sm font-semibold">Danh sách công cụ trong Stack</span>
+              <button id="clearStackBtn" type="button" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">Xóa tất cả</button>
+            </div>
+            <div id="stackItemsContainer" class="divide-y divide-slate-100 dark:divide-slate-800/80"></div>
+            <div class="p-4 bg-slate-50/70 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-2.5">
+              <select id="addStackSelect" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#121622] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40"></select>
+              <button id="addStackBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors inline-flex items-center justify-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i> Thêm công cụ
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Summary Panel -->
+        <div class="space-y-4">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111520] p-5 shadow-sm lg:sticky lg:top-24">
+            <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">Tổng kết ngân sách</h3>
+            <div class="space-y-3">
+              <div class="p-4 rounded-xl bg-indigo-50/80 dark:bg-indigo-500/10 border border-indigo-200/60 dark:border-indigo-500/25">
+                <p class="text-xs text-indigo-700 dark:text-indigo-300 font-medium">Ước tính hàng tháng</p>
+                <p id="stackTotalMonthly" class="text-2xl font-extrabold text-indigo-700 dark:text-indigo-200 mt-1">$0</p>
+                <p id="stackTotalMonthlyAlt" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">≈ 0 ₫</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800">
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Tổng / năm</p>
+                  <p id="stackTotalYearly" class="text-sm font-bold mt-0.5">$0</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200/60 dark:border-emerald-500/20">
+                  <p class="text-[11px] text-emerald-700 dark:text-emerald-300">Tiết kiệm / năm</p>
+                  <p id="stackAnnualSavings" class="text-sm font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">$0</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-semibold mb-3">Phân bổ chi phí theo nhóm</p>
+              <div id="stackChartBox" class="w-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PRICE ANALYTICS -->
+    <section id="view-analytics" class="view-panel hidden">
+      <div class="mb-6">
+        <h2 class="text-xl font-bold tracking-tight">Phân tích mặt bằng giá AI (12/2026)</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Đối chiếu chi phí gói trả phí phổ thông (Entry Paid) và gói tối đa cho cá nhân chuyên nghiệp (Power User).</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111520] p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-semibold">So sánh gói trả phí thấp nhất vs gói cá nhân cao nhất</h3>
+            <span id="analyticsUnitLabel" class="text-xs px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-medium">USD / tháng</span>
+          </div>
+          <div id="priceCompareChartBox" class="w-full"></div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111520] p-5 shadow-sm flex flex-col">
+          <h3 class="text-sm font-semibold mb-4">Số lượng công cụ theo danh mục</h3>
+          <div id="categoryDistChartBox" class="w-full"></div>
+          <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p class="font-semibold text-slate-900 dark:text-slate-100">Điểm nhấn thị trường 12/2026</p>
+            <p>• Các hãng LLM lớn đều tách tầng <span class="font-medium text-slate-800 dark:text-slate-200">Plus/Pro ($20)</span> và tầng siêu nặng <span class="font-medium text-slate-800 dark:text-slate-200">Max/Ultra ($100–$500/tháng)</span> để đáp ứng tác vụ Agent dài hơi.</p>
+            <p>• <span class="font-medium text-slate-800 dark:text-slate-200">Google AI</span> và <span class="font-medium text-slate-800 dark:text-slate-200">Canva Pro</span> có niêm yết giá chính thức bằng VNĐ tại Việt Nam (từ 132.000 ₫–150.000 ₫/tháng).</p>
+            <p>• <span class="font-medium text-slate-800 dark:text-slate-200">DeepSeek</span> giữ chat web/app miễn phí và tập trung thu phí qua API pay-as-you-go giá thấp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0B0D12]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <span class="font-semibold text-slate-700 dark:text-slate-300">AI Index Pro</span> — Tổng hợp & đối chiếu chi phí 15 nền tảng AI hàng đầu (12/2026).
+      </div>
+      <div>
+        Tỷ giá tham chiếu: <span class="font-medium text-slate-700 dark:text-slate-300">1 USD = 26.056,5 ₫</span> (18/12/2026). Giá có thể thay đổi theo thuế VAT hoặc khu vực.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111520] shadow-2xl animate-fade-up">
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow-lg transition-all"></div>
+
+  <script>
+    const FX_USD_VND = 26056.5;
+
+    const CATEGORIES = [
+      'Tất cả',
+      'Trợ lý & LLM',
+      'Lập trình',
+      'Hình ảnh & Thiết kế',
+      'Video',
+      'Âm thanh & Nhạc',
+      'Nghiên cứu',
+      'Năng suất'
+    ];
+
+    const AI_TOOLS = [
+      {
+        id: 'chatgpt',
+        name: 'ChatGPT',
+        vendor: 'OpenAI',
+        category: 'Trợ lý & LLM',
+        accent: '#10B981',
+        monogram: 'GPT',
+        featured: 1,
+        hasFree: true,
+        tagline: 'Trợ lý AI đa năng hàng đầu cho viết lách, suy luận sâu, lập trình, tạo ảnh và tác nhân tự động.',
+        models: ['GPT-6.1 Sol', 'GPT-6 Astra', 'GPT-5.6 Sol', 'Codex'],
+        bestFor: 'Cá nhân, nhà nghiên cứu, agency và doanh nghiệp chạy tác vụ đa năng hằng ngày.',
+        commercial: 'Gói trả phí có quyền dùng đầu ra; có tùy chọn tắt huấn luyện dữ liệu trong cài đặt.',
+        officialUrl: 'https://openai.com/chatgpt/pricing/',
+        pros: ['Hệ sinh thái đầy đủ nhất (Deep Research, ChatGPT Work, Sites, Codex)', 'Nhiều bậc Pro từ $100 đến $500 kèm tín dụng API tương ứng', 'Chất lượng suy luận và xử lý tài liệu dài rất ổn định'],
+        cons: ['Plus & Pro chỉ cho trả theo tháng, không giảm giá trả năm', 'Giới hạn token chia sẻ giữa ChatGPT và Codex từ 12/2026', 'Custom GPTs ngừng hoạt động từ 11/12/2026'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, notes: 'Dùng mô hình nhanh GPT-5.6 Luna, giới hạn theo đợt.' },
+          { name: 'Go', monthly: 8, annual: 8, notes: 'Phù hợp chat và soạn thảo tiết kiệm; hạn mức ảnh cao hơn Free.' },
+          { name: 'Plus', monthly: 20, annual: 20, notes: 'Suy luận nâng cao, cửa sổ 256K (~320 trang), Deep Research & Codex.' },
+          { name: 'Pro 100', monthly: 100, annual: 100, notes: 'Cửa sổ 400K (~680 trang), Dots, $100 tín dụng API/tháng.' },
+          { name: 'Pro 200', monthly: 200, annual: 200, notes: 'Hạn mức mở rộng cao hơn, chế độ Ultrafast cho Codex, $200 API credit.' },
+          { name: 'Pro 500', monthly: 500, annual: 500, notes: 'Hạn mức tối đa, Ultrafast cho GPT-6 Astra/6.1 Sol, $500 API credit.' }
+        ]
+      },
+      {
+        id: 'claude',
+        name: 'Claude',
+        vendor: 'Anthropic',
+        category: 'Trợ lý & LLM',
+        accent: '#D97706',
+        monogram: 'CL',
+        featured: 2,
+        hasFree: true,
+        tagline: 'Nổi bật về viết tự nhiên, phân tích tài liệu siêu dài (1M token) và lập trình agent với Claude Code.',
+        models: ['Opus 5.5', 'Sonnet 5.5', 'Haiku 4.5', 'Fable 5.1'],
+        bestFor: 'Lập trình viên, biên tập viên, chuyên viên pháp lý/tài chính cần đọc tài liệu dài và viết tinh tế.',
+        commercial: 'Hỗ trợ opt-out huấn luyện; gói Team không huấn luyện trên dữ liệu khách hàng theo mặc định.',
+        officialUrl: 'https://claude.com/pricing',
+        pros: ['Văn phong tiếng Việt & Anh tự nhiên, logic chặt chẽ', 'Tích hợp sẵn Claude Code, Projects, Claude Design & Slides từ gói Pro', 'Max/Ultra tặng kèm $100–$200 tín dụng API mỗi tháng'],
+        cons: ['Hạn mức phiên 5 giờ khá nhanh chạm trần trên gói Pro khi chạy Claude Code nặng', 'Gói Max & Ultra chỉ thanh toán theo tháng'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, notes: 'Chat web/desktop/mobile, Sonnet & Haiku, tối đa 5 Projects.' },
+          { name: 'Pro', monthly: 20, annual: 17, notes: 'Mở Opus, Claude Code, Cowork, Claude Design ($200/năm).' },
+          { name: 'Max', monthly: 100, annual: 100, notes: 'Gấp 5x Pro, gồm Fable (50% tuần) + $100 API credit/tháng.' },
+          { name: 'Ultra', monthly: 200, annual: 200, notes: 'Gấp 10x Pro/tuần, bỏ giới hạn 5 giờ + $200 API credit/tháng.' },
+          { name: 'Team Standard', monthly: 25, annual: 20, notes: 'Theo từng ghế thành viên, quản trị & chia sẻ workspace.' }
+        ]
+      },
+      {
+        id: 'gemini',
+        name: 'Google Gemini',
+        vendor: 'Google',
+        category: 'Trợ lý & LLM',
+        accent: '#3B82F6',
+        monogram: 'GM',
+        featured: 3,
+        hasFree: true,
+        tagline: 'Gói AI tích hợp sâu với Gmail, Docs, Drive, Google Photos, YouTube Premium và bộ nhớ đám mây lớn.',
+        models: ['Gemini 4 Carbon', 'Gemini 4 Neon', 'Gemini Omni Flash', 'Veo 3'],
+        bestFor: 'Người dùng hệ sinh thái Google Workspace, gia đình cần dung lượng lưu trữ lớn & AI kèm YouTube.',
+        commercial: 'Giá chính thức bằng VNĐ tại Việt Nam; API tính riêng qua Google AI Studio / Cloud.',
+        officialUrl: 'https://gemini.google/subscriptions/',
+        pros: ['Giá VNĐ rất cạnh tranh (AI Plus chỉ 132.000 ₫/tháng)', 'Kèm dung lượng Google One 400 GB – 30 TB & YouTube Premium', 'Cửa sổ ngữ cảnh lên tới 1M token, có Google Antigravity & Colab units'],
+        cons: ['Gói Ultra 5x/20x chỉ hỗ trợ trả hàng tháng', 'Một số tính năng Photos/Search AI Mode triển khai sớm tại Mỹ'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, vndMonthly: 0, notes: '15 GB lưu trữ, cửa sổ 32K, Deep Research, Live, Canvas.' },
+          { name: 'AI Plus', monthly: 4.99, annual: 4.99, vndMonthly: 132000, notes: 'Gấp 2x Free, 400 GB, 128K token, 200 Flow credits, tạo video.' },
+          { name: 'AI Pro', monthly: 19.99, annual: 16.67, vndMonthly: 489000, notes: 'Gấp 4x Free, 5 TB, 1M token, Gemini 4 Neon, YouTube Premium Lite.' },
+          { name: 'AI Ultra 5x', monthly: 99.99, annual: 99.99, vndMonthly: 2250000, notes: 'Gấp 5x Pro, 20 TB, Gemini 4 Carbon, Project Genie, YT Family.' },
+          { name: 'AI Ultra 20x', monthly: 199.99, annual: 199.99, vndMonthly: 5500000, notes: 'Gấp 20x Pro, 30 TB, hạn mức Antigravity cao nhất.' }
+        ]
+      },
+      {
+        id: 'cursor',
+        name: 'Cursor',
+        vendor: 'Anysphere / X',
+        category: 'Lập trình',
+        accent: '#6366F1',
+        monogram: 'CR',
+        featured: 4,
+        hasFree: true,
+        tagline: 'IDE lập trình AI mạnh mẽ nhất với Cloud Agents, Bugbot review PR và gói bundled X Subscription.',
+        models: ['Composer 2.5', 'Grok 4.7', 'Claude/GPT (API)'],
+        bestFor: 'Lập trình viên, kỹ sư full-stack và startup muốn AI viết & refactor mã nguồn trực tiếp trong IDE.',
+        commercial: 'Gói Teams hỗ trợ SSO, quản trị tập trung và chính sách bảo mật nhóm.',
+        officialUrl: 'https://cursor.com/pricing',
+        pros: ['Trải nghiệm chỉnh sửa đa file & Agent trong IDE mượt mà', 'Có Cloud Agents chạy nền & Bugbot tự động review code', 'Tiết kiệm gần 17% khi thanh toán theo năm (trả 10 tháng dùng 12 tháng)'],
+        cons: ['Từ 10/2026 thay gói Pro $20 cũ bằng Premium $30', 'Gọi mô hình bên thứ 3 (Claude, GPT, Gemini) tính phí riêng theo giá API'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, notes: 'Agent & Chat giới hạn với mô hình Grok và Cursor.' },
+          { name: 'Plus', monthly: 8, annual: 6.67, notes: 'Gói nền tảng với Grok & Composer ($80/năm); chưa mở Claude/GPT.' },
+          { name: 'Premium', monthly: 30, annual: 25, notes: '4x Plus, mở Cloud Agents, Bugbot, Claude/GPT tính API ($300/năm).' },
+          { name: 'Super', monthly: 100, annual: 83.33, notes: '15x Plus, ưu tiên mô hình giờ cao điểm ($1.000/năm).' },
+          { name: 'Ultra', monthly: 200, annual: 166.67, notes: '50x Plus, trải nghiệm sớm tính năng & mô hình mới ($2.000/năm).' }
+        ]
+      },
+      {
+        id: 'copilot',
+        name: 'GitHub Copilot',
+        vendor: 'GitHub / Microsoft',
+        category: 'Lập trình',
+        accent: '#0EA5E9',
+        monogram: 'GH',
+        featured: 5,
+        hasFree: true,
+        tagline: 'Trợ lý gợi ý code không giới hạn trong VS Code/JetBrains kèm agent đám mây và code review.',
+        models: ['Copilot Fusion', 'Haiku 4.5', 'GPT-5 mini', 'Opus'],
+        bestFor: 'Đội ngũ dev dùng hệ sinh thái GitHub, doanh nghiệp cần kiểm soát ngân sách AI Credits rõ ràng.',
+        commercial: 'Gói Business/Enterprise có audit logs và pooled AI credits cấp tổ chức.',
+        officialUrl: 'https://github.com/features/copilot/plans',
+        pros: ['Gợi ý hoàn thiện code (completions) & Next Edit không giới hạn từ gói Pro', 'Giá khởi điểm rẻ ($10/tháng) hơn nhiều đối thủ IDE AI', 'Hỗ trợ agent bên thứ 3 (Claude Code, Codex)'],
+        cons: ['Từ 06/2026 chuyển sang trừ AI Credits theo token cho chat/agent', 'Không mạnh bằng Cursor ở một số tác vụ refactor kiến trúc lớn'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, notes: '2.000 completions/tháng, truy cập giới hạn chat & agent.' },
+          { name: 'Pro', monthly: 10, annual: 10, notes: 'Completions vô hạn, $15 tổng tín dụng/tháng, code review.' },
+          { name: 'Business', monthly: 19, annual: 19, notes: 'Quản trị nhóm, $19 AI Credits/người/tháng (chưa gồm Opus).' },
+          { name: 'Pro+', monthly: 39, annual: 39, notes: 'Gấp 4x+ Pro, $70 tổng tín dụng, mở mô hình cao cấp (Opus).' },
+          { name: 'Max', monthly: 100, annual: 100, notes: '$200 tổng tín dụng, phù hợp workflow agent cường độ cao.' }
+        ]
+      },
+      {
+        id: 'perplexity',
+        name: 'Perplexity AI',
+        vendor: 'Perplexity',
+        category: 'Nghiên cứu',
+        accent: '#14B8A6',
+        monogram: 'PX',
+        featured: 6,
+        hasFree: true,
+        tagline: 'Công cụ tìm kiếm & nghiên cứu chuyên sâu (Deep Research) trả lời trực tiếp kèm trích dẫn nguồn.',
+        models: ['Sonar Pro', 'GPT-6.2 Astra', 'Claude Opus 5.5'],
+        bestFor: 'Nhà phân tích, sinh viên, marketer và phóng viên cần tổng hợp thông tin có nguồn kiểm chứng.',
+        commercial: 'Có gói Education Pro ($10/tháng) và Enterprise Pro/Max với quản trị đội nhóm.',
+        officialUrl: 'https://www.perplexity.ai/hub/pricing',
+        pros: ['Trích dẫn link nguồn minh bạch ngay trong từng câu trả lời', 'Cho phép chuyển đổi linh hoạt giữa nhiều mô hình hàng đầu', 'Hỗ trợ tạo tài liệu/app & tính năng Computer tự động hóa'],
+        cons: ['Hạn mức Deep Research của gói Pro giảm từ 50 xuống 20 lượt/tháng (02/2026)', 'Mức nhảy từ Pro ($20) lên Max ($200) khá lớn'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, notes: 'Tìm kiếm cơ bản không giới hạn kèm nguồn trích dẫn.' },
+          { name: 'Education Pro', monthly: 10, annual: 10, notes: 'Dành cho sinh viên và giảng viên đã xác minh.' },
+          { name: 'Pro', monthly: 20, annual: 16.67, notes: 'Deep Research, chọn mô hình AI, Computer ($200/năm).' },
+          { name: 'Max', monthly: 200, annual: 166.67, notes: 'Hạn mức tối đa, 10.000 Computer credits/tháng ($2.000/năm).' },
+          { name: 'Enterprise Pro', monthly: 40, annual: 33.33, notes: '400 Pro Search/tuần, 50 Research/tháng mỗi ghế.' }
+        ]
+      },
+      {
+        id: 'grok',
+        name: 'Grok',
+        vendor: 'xAI',
+        category: 'Trợ lý & LLM',
+        accent: '#64748B',
+        monogram: 'GK',
+        featured: 7,
+        hasFree: true,
+        tagline: 'Trợ lý AI thời gian thực gắn liền dữ liệu X (Twitter), hỗ trợ giọng nói, tạo ảnh và Grok Bot.',
+        models: ['Grok 4.7', 'Grok Bot'],
+        bestFor: 'Người theo dõi tin tức nóng, thị trường tài chính, mạng xã hội và người dùng gói X Subscription.',
+        commercial: 'Từ 10/2026 tích hợp trong hệ gói The X Subscription cùng Cursor.',
+        officialUrl: 'https://grok.com/pricing',
+        pros: ['Nắm bắt xu hướng & tin tức thời gian thực trên X rất nhanh', 'Gói Plus khởi điểm thấp ($8/tháng)', 'Tích hợp sẵn voice, image tools và quyền lợi X Premium'],
+        cons: ['Hệ gói gộp chung với Cursor & X có thể dư thừa nếu chỉ cần chat'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, notes: 'Truy cập giới hạn tính năng chat cơ bản.' },
+          { name: 'Plus', monthly: 8, annual: 8, notes: 'Chat, voice, tạo ảnh và API Grok mức cơ bản.' },
+          { name: 'Premium', monthly: 30, annual: 30, notes: 'Mô hình Grok mới nhất, Grok Bot và hạn mức cao hơn.' },
+          { name: 'Super', monthly: 100, annual: 100, notes: 'Hạn mức gấp 15x Plus, ưu tiên giờ cao điểm.' },
+          { name: 'Ultra', monthly: 200, annual: 200, notes: 'Hạn mức gấp 50x Plus, truy cập sớm tính năng mới.' }
+        ]
+      },
+      {
+        id: 'deepseek',
+        name: 'DeepSeek',
+        vendor: 'DeepSeek AI',
+        category: 'Trợ lý & LLM',
+        accent: '#2563EB',
+        monogram: 'DS',
+        featured: 8,
+        hasFree: true,
+        tagline: 'Mô hình lý luận & mã nguồn mở (MIT) miễn phí trên web/app và API rẻ hàng đầu thị trường.',
+        models: ['DeepSeek V4.1 Flash', 'DeepSeek V4 Pro', 'DeepSeek-R1'],
+        bestFor: 'Lập trình viên, cá nhân tối ưu chi phí và dự án muốn tự host (open-weights) hoặc gọi API siêu rẻ.',
+        commercial: 'Model weights mã nguồn mở giấy phép MIT; API có giảm 50% ngoài giờ cao điểm Bắc Kinh.',
+        officialUrl: 'https://platform.deepseek.com/',
+        pros: ['Chat trên web & app hoàn toàn miễn phí, không có gói thuê bao ép nâng cấp', 'API V4.1 Flash chỉ từ $0.15/$0.60 mỗi 1M token ngoài giờ cao điểm', 'Có thể tải về tự chạy local hoàn toàn miễn phí'],
+        cons: ['Máy chủ đặt tại Trung Quốc — cần cân nhắc yêu cầu bảo mật/GDPR', 'Không tạo được hình ảnh, âm thanh/video trực tiếp trong mô hình chat chính'],
+        tiers: [
+          { name: 'Chat Web / App', monthly: 0, annual: 0, notes: 'Miễn phí, gồm suy luận sâu, tìm kiếm web và tải tệp.' },
+          { name: 'API V4.1 Flash (Ước tính)', monthly: 5, annual: 5, notes: 'Pay-as-you-go: $0.15/$0.60 mỗi 1M token (off-peak). Cá nhân ~$2–$7/tháng.' },
+          { name: 'API V4 Pro (Ước tính)', monthly: 15, annual: 15, notes: 'Pay-as-you-go: $0.66/$1.98 mỗi 1M token (off-peak) cho suy luận khó.' }
+        ]
+      },
+      {
+        id: 'midjourney',
+        name: 'Midjourney',
+        vendor: 'Midjourney Inc.',
+        category: 'Hình ảnh & Thiết kế',
+        accent: '#A855F7',
+        monogram: 'MJ',
+        featured: 9,
+        hasFree: false,
+        tagline: 'Chuẩn mực tạo hình ảnh nghệ thuật, chân thực (photorealism) và video AI thẩm mỹ cao.',
+        models: ['Midjourney Web', 'Video SD/HD', 'Niji'],
+        bestFor: 'Designer, art director, marketer và họa sĩ ý tưởng ưu tiên chất lượng thẩm mỹ dẫn đầu.',
+        commercial: 'Mọi gói trả phí có quyền thương mại; doanh nghiệp doanh thu >$1M/năm bắt buộc gói Pro/Mega.',
+        officialUrl: 'https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans',
+        pros: ['Chất lượng ánh sáng, bố cục và tính nghệ thuật hàng đầu thị trường', 'Chế độ Relax không giới hạn ảnh từ gói Standard ($30)', 'Gói năm giảm 20%'],
+        cons: ['Không có gói miễn phí vĩnh viễn trên web chính', 'Stealth Mode (ẩn ảnh dự án khách hàng) chỉ mở từ gói Pro ($60)', 'Giờ Fast GPU không cộng dồn sang tháng sau'],
+        tiers: [
+          { name: 'Basic', monthly: 10, annual: 8, notes: '3.3 giờ Fast GPU/tháng (~200 ảnh), không có Relax mode.' },
+          { name: 'Standard', monthly: 30, annual: 24, notes: '15 giờ Fast GPU + Relax vô hạn ảnh & video SD.' },
+          { name: 'Pro', monthly: 60, annual: 48, notes: '30 giờ Fast GPU + Stealth Mode + 12 tác vụ song song.' },
+          { name: 'Mega', monthly: 120, annual: 96, notes: '60 giờ Fast GPU + Stealth Mode cho studio cường độ cao.' }
+        ]
+      },
+      {
+        id: 'firefly',
+        name: 'Adobe Firefly',
+        vendor: 'Adobe',
+        category: 'Hình ảnh & Thiết kế',
+        accent: '#F43F5E',
+        monogram: 'AF',
+        featured: 10,
+        hasFree: true,
+        tagline: 'AI tạo ảnh, vector và video thương mại an toàn bản quyền, tích hợp chặt với Photoshop.',
+        models: ['Firefly Image', 'Firefly Video', 'Generative Fill'],
+        bestFor: 'Agency, thương hiệu lớn, POD seller cần yếu tố pháp lý bản quyền rõ ràng.',
+        commercial: 'Thiết kế hướng tới sử dụng thương mại an toàn; đi kèm Adobe Express & Photoshop web từ gói Pro.',
+        officialUrl: 'https://www.adobe.com/vn_vi/products/firefly/plans.html',
+        pros: ['An toàn bản quyền cho sản phẩm thương mại & doanh nghiệp', 'Gói Pro ($19.99) kèm luôn Adobe Express Premium & Photoshop web/mobile', 'Tạo ảnh chuẩn không giới hạn trên một số tính năng cơ bản (Generative Fill)'],
+        cons: ['Video 1080p tiêu tốn tín dụng khá nhanh', 'Không kèm Photoshop desktop trong các gói Firefly độc lập'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, notes: 'Số lượt tạo giới hạn theo ngày để dùng thử.' },
+          { name: 'Standard', monthly: 9.99, annual: 9.99, notes: '2.000 tín dụng/tháng (~400 ảnh hoặc 20 video 5 giây).' },
+          { name: 'Pro', monthly: 19.99, annual: 19.99, notes: '4.000 tín dụng/tháng + Express Premium & Photoshop web/mobile.' },
+          { name: 'Pro Plus', monthly: 49.99, annual: 49.99, notes: '10.000 tín dụng/tháng, 6 tác vụ đồng thời.' },
+          { name: 'Premium', monthly: 199.99, annual: 199.99, notes: '50.000 tín dụng/tháng + Firefly Video không giới hạn.' }
+        ]
+      },
+      {
+        id: 'runway',
+        name: 'Runway',
+        vendor: 'Runway ML',
+        category: 'Video',
+        accent: '#EC4899',
+        monogram: 'RW',
+        featured: 11,
+        hasFree: true,
+        tagline: 'Nền tảng tạo và chỉnh sửa video AI điện ảnh với Gen-4.5, Aleph 2.0 và App Studio không cần code.',
+        models: ['Gen-4.5', 'Gen-4 Turbo', 'Aleph 2.0'],
+        bestFor: 'Nhà làm phim, editor video quảng cáo, agency sản xuất TVC ngắn bằng AI.',
+        commercial: 'Gói trả phí xuất không watermark; gói Max hỗ trợ xuất ProRes & HDR.',
+        officialUrl: 'https://runway.com/pricing',
+        pros: ['Chất lượng chuyển động và kiểm soát camera hàng đầu (Gen-4.5)', 'Chỉnh sửa video-to-video & thay ánh sáng mạnh với Aleph 2.0', 'Trả năm giảm 20%; gói Max cho bảo lưu tín dụng 1 tháng'],
+        cons: ['125 tín dụng miễn phí chỉ cấp 1 lần duy nhất, không làm mới hàng tháng', 'Làm video Gen-4.5 tốn 12 credits/giây (60 credits cho clip 5s)'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, notes: '125 tín dụng dùng 1 lần, có watermark, 5 GB lưu trữ.' },
+          { name: 'Standard', monthly: 15, annual: 12, notes: '625 tín dụng/tháng, bỏ watermark, upscale 4K.' },
+          { name: 'Pro', monthly: 35, annual: 28, notes: '2.250 tín dụng/tháng, 15 job song song, Brand Kit.' },
+          { name: 'Max', monthly: 95, annual: 76, notes: '9.500 tín dụng/tháng, ProRes/HDR, rollover 1 tháng.' },
+          { name: 'Team', monthly: 69, annual: 55, notes: '13.800 tín dụng gộp (tối thiểu 2 ghế), rollover 1 tháng.' }
+        ]
+      },
+      {
+        id: 'suno',
+        name: 'Suno',
+        vendor: 'Suno AI',
+        category: 'Âm thanh & Nhạc',
+        accent: '#F59E0B',
+        monogram: 'SN',
+        featured: 12,
+        hasFree: true,
+        tagline: 'Sáng tác ca khúc hoàn chỉnh (lời, giai điệu, phối khí, giọng hát) và Suno Studio MIDI chuyên sâu.',
+        models: ['Suno Studio', 'MIDI & Automation'],
+        bestFor: 'Creator làm nhạc nền video, nhạc sĩ lên ý tưởng demo và producer dùng MIDI.',
+        commercial: 'Quyền tải xuống và sử dụng thương mại bắt đầu từ gói Pro ($10/tháng).',
+        officialUrl: 'https://suno.com/pricing',
+        pros: ['Tạo bài hát hoàn chỉnh chất lượng cao chỉ bằng vài dòng mô tả', 'Gói Premier mở Suno Studio với MIDI, automation và plugin tự thiết kế', 'Giá rất dễ tiếp cận, trả năm giảm 20%'],
+        cons: ['Bản miễn phí không cấp quyền thương mại cho bài hát tạo ra'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, notes: 'Trải nghiệm cơ bản, không bao gồm bản quyền thương mại.' },
+          { name: 'Pro', monthly: 10, annual: 8, notes: '2.500 tín dụng bài hát/tháng, tải file & dùng thương mại ($96/năm).' },
+          { name: 'Premier', monthly: 30, annual: 24, notes: '10.000 tín dụng/tháng, mở Suno Studio MIDI ($288/năm).' },
+          { name: 'Platinum', monthly: 120, annual: 100, notes: '15.000 tín dụng/tháng + tạo visual cho ca khúc ($1.200/năm).' }
+        ]
+      },
+      {
+        id: 'elevenlabs',
+        name: 'ElevenLabs',
+        vendor: 'ElevenLabs',
+        category: 'Âm thanh & Nhạc',
+        accent: '#8B5CF6',
+        monogram: 'EL',
+        featured: 13,
+        hasFree: true,
+        tagline: 'Tổng hợp giọng nói tự nhiên hàng đầu, nhân bản giọng nói (cloning) và lồng tiếng đa ngôn ngữ.',
+        models: ['Eleven v4', 'Eleven v4 Turbo', 'Scribe v2'],
+        bestFor: 'YouTuber, podcaster, đơn vị làm audiobook, lồng tiếng video và tác nhân tổng đài thoại.',
+        commercial: 'Bản miễn phí không có giấy phép thương mại; thương mại hóa từ gói Starter ($6/tháng).',
+        officialUrl: 'https://elevenlabs.io/pricing',
+        pros: ['Hơn 90 ngôn ngữ với Eleven v4 và độ trễ cực thấp (~100ms)', 'Gói Starter rẻ ($6/tháng) đã có nhân bản giọng tức thì & quyền thương mại', 'Trả năm tặng 2 tháng (giảm ~17%)'],
+        cons: ['Cần để ý cách quy đổi tín dụng giữa TTS, dubbing và voice changer', 'Gói Free không được dùng kiếm tiền'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, notes: '10.000 tín dụng/tháng (~10 phút), phi thương mại.' },
+          { name: 'Starter', monthly: 6, annual: 5, notes: '30.000 tín dụng, giấy phép thương mại, nhân bản tức thì.' },
+          { name: 'Creator', monthly: 22, annual: 18.33, notes: '121.000 tín dụng, nhân bản giọng chuyên nghiệp (PVC).' },
+          { name: 'Pro', monthly: 99, annual: 82.5, notes: '600.000 tín dụng, âm thanh 192kbps & PCM 44.1kHz API.' },
+          { name: 'Scale', monthly: 299, annual: 249.17, notes: '1.800.000 tín dụng, 3 ghế nhóm & 3 giọng PVC.' }
+        ]
+      },
+      {
+        id: 'notion',
+        name: 'Notion AI',
+        vendor: 'Notion',
+        category: 'Năng suất',
+        accent: '#71717A',
+        monogram: 'NT',
+        featured: 14,
+        hasFree: true,
+        tagline: 'Trợ lý AI tích hợp ngay trong wiki, tài liệu, ghi chú họp tự động và cơ sở dữ liệu nhóm.',
+        models: ['Notion Agent', 'Enterprise Search', 'Custom Agents'],
+        bestFor: 'Đội nhóm startup, quản lý dự án và công ty đã lưu trữ toàn bộ tri thức trên Notion.',
+        commercial: 'Tính phí theo từng ghế thành viên (member) trong workspace; Enterprise hỗ trợ zero data retention.',
+        officialUrl: 'https://www.notion.com/vi/pricing',
+        pros: ['Tìm kiếm & trả lời trực tiếp dựa trên dữ liệu Notion, Slack, GitHub', 'Ghi chú cuộc họp tự động không cần bot tham gia', 'Có Custom Agents tự động hóa quy trình lặp lại'],
+        cons: ['Notion AI đầy đủ chỉ đi kèm từ gói Business ($20/ghế/tháng trả năm)', 'Custom Agents tính thêm phí tín dụng riêng ($10/1.000 credits)'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, notes: 'Ghi chú cá nhân, chỉ có lượt dùng thử AI giới hạn.' },
+          { name: 'Plus', monthly: 12, annual: 10, notes: 'Cộng tác nhóm nhỏ, vẫn chỉ có lượt dùng thử AI.' },
+          { name: 'Business', monthly: 24, annual: 20, notes: 'Bao gồm Notion AI đầy đủ, ghi chú họp, 1.500 Standard + 500 Select credits.' }
+        ]
+      },
+      {
+        id: 'canva',
+        name: 'Canva Pro',
+        vendor: 'Canva',
+        category: 'Hình ảnh & Thiết kế',
+        accent: '#06B6D4',
+        monogram: 'CV',
+        featured: 15,
+        hasFree: true,
+        tagline: 'Nền tảng thiết kế kéo-thả kèm Canva AI 2.0, kho 500+ font Việt và thanh toán nội địa tại VN.',
+        models: ['Canva AI 2.0', 'Magic Studio'],
+        bestFor: 'Người bán hàng, marketer, SME, giáo viên và học sinh Việt Nam không chuyên thiết kế.',
+        commercial: 'Có văn phòng chính thức tại TP.HCM (từ 04/2026), hỗ trợ MoMo/ZaloPay/ShopeePay & xuất VAT.',
+        officialUrl: 'https://www.canva.com/pricing/',
+        pros: ['Giá chính thức Việt Nam rất mềm (150.000 ₫/tháng hoặc 1.300.000 ₫/năm)', 'Hỗ trợ thanh toán MoMo, ZaloPay không cần thẻ quốc tế', 'Miễn phí Canva Education cho giáo viên Việt Nam'],
+        cons: ['Khả năng tạo ảnh nghệ thuật/điện ảnh không chuyên sâu bằng Midjourney hay Runway'],
+        tiers: [
+          { name: 'Free', monthly: 0, annual: 0, vndMonthly: 0, notes: 'Kho mẫu cơ bản và tính năng AI giới hạn.' },
+          { name: 'Pro (VN Chính thức)', monthly: 5.76, annual: 4.16, vndMonthly: 150000, vndAnnualMonthly: 108333, notes: 'Toàn bộ mẫu Pro, Canva AI 2.0, 500+ font Việt (1.300.000 ₫/năm).' }
+        ]
+      }
+    ];
+
+    const PRESET_COMPARE = {
+      llm: ['chatgpt', 'claude', 'gemini'],
+      code: ['cursor', 'copilot', 'claude'],
+      creative: ['midjourney', 'firefly', 'runway', 'elevenlabs']
+    };
+
+    const PRESET_STACK = {
+      solo: [
+        { toolId: 'chatgpt', tierIndex: 2, seats: 1 },
+        { toolId: 'canva', tierIndex: 1, seats: 1 }
+      ],
+      dev: [
+        { toolId: 'cursor', tierIndex: 2, seats: 1 },
+        { toolId: 'claude', tierIndex: 1, seats: 1 },
+        { toolId: 'copilot', tierIndex: 1, seats: 1 }
+      ],
+      creator: [
+        { toolId: 'midjourney', tierIndex: 1, seats: 1 },
+        { toolId: 'runway', tierIndex: 2, seats: 1 },
+        { toolId: 'elevenlabs', tierIndex: 2, seats: 1 },
+        { toolId: 'suno', tierIndex: 1, seats: 1 }
+      ],
+      team: [
+        { toolId: 'chatgpt', tierIndex: 2, seats: 5 },
+        { toolId: 'notion', tierIndex: 2, seats: 5 },
+        { toolId: 'canva', tierIndex: 1, seats: 5 }
+      ]
+    };
+
+    // App State
+    const state = {
+      tab: 'directory',
+      currency: 'USD', // 'USD' | 'VND'
+      billing: 'monthly', // 'monthly' | 'annual'
+      theme: 'light',
+      search: '',
+      category: 'Tất cả',
+      priceFilter: 'all',
+      sort: 'featured',
+      compareIds: ['chatgpt', 'claude', 'gemini'],
+      stack: [
+        { toolId: 'chatgpt', tierIndex: 2, seats: 1 },
+        { toolId: 'cursor', tierIndex: 2, seats: 1 }
+      ]
+    };
+
+    // Restore persisted theme/currency safely
+    try {
+      const saved = JSON.parse(localStorage.getItem('ai_index_pro_prefs_v2') || '{}');
+      if (saved.theme === 'light' || saved.theme === 'dark') state.theme = saved.theme;
+      if (saved.currency === 'USD' || saved.currency === 'VND') state.currency = saved.currency;
+      if (saved.billing === 'monthly' || saved.billing === 'annual') state.billing = saved.billing;
+    } catch (e) {}
+
+    function savePrefs() {
+      try {
+        localStorage.setItem('ai_index_pro_prefs_v2', JSON.stringify({
+          theme: state.theme,
+          currency: state.currency,
+          billing: state.billing
+        }));
+      } catch (e) {}
+    }
+
+    // Charts registry
+    let stackChartInst = null;
+    let priceCompareChartInst = null;
+    let categoryDistChartInst = null;
+
+    // Helpers
+    function getTierPriceUSD(tier, billing = state.billing) {
+      if (!tier) return 0;
+      return billing === 'annual' ? (tier.annual ?? tier.monthly) : tier.monthly;
+    }
+
+    function getTierPriceVND(tier, billing = state.billing) {
+      if (!tier) return 0;
+      if (billing === 'annual' && typeof tier.vndAnnualMonthly === 'number') return tier.vndAnnualMonthly;
+      if (billing === 'monthly' && typeof tier.vndMonthly === 'number') return tier.vndMonthly;
+      if (billing === 'annual' && typeof tier.vndMonthly === 'number' && tier.annual === tier.monthly) return tier.vndMonthly;
+      return Math.round(getTierPriceUSD(tier, billing) * FX_USD_VND);
+    }
+
+    function formatMoney(amount, currency = state.currency) {
+      if (amount === 0) return currency === 'USD' ? '$0' : '0 ₫';
+      if (currency === 'USD') {
+        const isInt = Math.abs(amount - Math.round(amount)) < 0.005;
+        return '$' + (isInt ? Math.round(amount).toLocaleString('en-US') : amount.toFixed(2));
+      }
+      return Math.round(amount).toLocaleString('vi-VN') + ' ₫';
+    }
+
+    function formatTierPrice(tier, billing = state.billing, currency = state.currency) {
+      if (!tier) return formatMoney(0, currency);
+      if (currency === 'VND') return formatMoney(getTierPriceVND(tier, billing), 'VND');
+      return formatMoney(getTierPriceUSD(tier, billing), 'USD');
+    }
+
+    function getEntryPaidTier(tool) {
+      const paid = tool.tiers.filter(t => t.monthly > 0);
+      if (paid.length === 0) return null;
+      return paid.reduce((min, t) => t.monthly < min.monthly ? t : min, paid[0]);
+    }
+
+    function getMaxTier(tool) {
+      return tool.tiers.reduce((max, t) => t.monthly > max.monthly ? t : max, tool.tiers[0]);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.theme === 'dark') html.classList.add('dark');
+      else html.classList.remove('dark');
+    }
+
+    function updateGlobalToggles() {
+      const activeCls = 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm';
+      const inactiveCls = 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200';
+
+      document.getElementById('currUSD').className = `px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all ${state.currency === 'USD' ? activeCls : inactiveCls}`;
+      document.getElementById('currVND').className = `px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all ${state.currency === 'VND' ? activeCls : inactiveCls}`;
+
+      ['billMonthly', 'billMonthlyMob'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = `${id.includes('Mob') ? 'px-2 py-1 text-[10px]' : 'px-2.5 py-1 text-[11px]'} font-semibold rounded-md transition-all ${state.billing === 'monthly' ? activeCls : inactiveCls}`;
+      });
+      ['billAnnual', 'billAnnualMob'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = `${id.includes('Mob') ? 'px-2 py-1 text-[10px]' : 'px-2.5 py-1 text-[11px]'} font-semibold rounded-md transition-all ${state.billing === 'annual' ? activeCls : inactiveCls}`;
+      });
+
+      document.getElementById('billingNote').textContent = state.billing === 'annual'
+        ? 'Hiển thị giá trung bình/tháng khi trả theo năm (nếu hãng có giảm giá)'
+        : 'Hiển thị giá niêm yết thanh toán hàng tháng';
+
+      document.getElementById('navCompareBadge').textContent = state.compareIds.length;
+      document.getElementById('mobCompareCount').textContent = state.compareIds.length;
+      document.getElementById('navStackBadge').textContent = state.stack.length;
+      document.getElementById('mobStackCount').textContent = state.stack.length;
+    }
+
+    function updateTabsUI() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.tab;
+        btn.className = btn.className.replace(/bg-white|dark:bg-slate-800|text-indigo-600|dark:text-indigo-300|shadow-sm|text-slate-600|dark:text-slate-400/g, '').trim();
+        if (isActive) {
+          btn.classList.add('bg-white', 'dark:bg-slate-800', 'text-indigo-600', 'dark:text-indigo-300', 'shadow-sm');
+        } else {
+          btn.classList.add('text-slate-600', 'dark:text-slate-400');
+        }
+      });
+
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `view-${state.tab}`);
+      });
+    }
+
+    function renderKPIs() {
+      const freeCount = AI_TOOLS.filter(t => t.hasFree).length;
+      const entryPricesUSD = AI_TOOLS
+        .map(t => getEntryPaidTier(t))
+        .filter(Boolean)
+        .map(t => getTierPriceUSD(t, state.billing));
+      const avgEntryUSD = entryPricesUSD.length ? entryPricesUSD.reduce((a, b) => a + b, 0) / entryPricesUSD.length : 0;
+
+      const avgDisplay = state.currency === 'VND'
+        ? formatMoney(avgEntryUSD * FX_USD_VND, 'VND')
+        : formatMoney(avgEntryUSD, 'USD');
+
+      const kpis = [
+        { label: 'Tổng công cụ AI', value: `${AI_TOOLS.length} nền tảng`, sub: '7 danh mục chính', color: 'text-slate-900 dark:text-white' },
+        { label: 'Hỗ trợ dùng miễn phí', value: `${freeCount} / ${AI_TOOLS.length}`, sub: 'Có gói $0 hoặc trial', color: 'text-emerald-600 dark:text-emerald-400' },
+        { label: 'TB gói trả phí thấp nhất', value: avgDisplay, sub: state.billing === 'annual' ? 'Tính theo năm/tháng' : 'Thanh toán theo tháng', color: 'text-indigo-600 dark:text-indigo-400' },
+        { label: 'Tỷ giá tham chiếu', value: '26.057 ₫', sub: '1 USD • 18/12/2026', color: 'text-cyan-600 dark:text-cyan-400' }
+      ];
+
+      document.getElementById('kpiStrip').innerHTML = kpis.map(k => `
+        <div class="rounded-xl bg-slate-50/80 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-800/80 p-3.5">
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">${k.label}</p>
+          <p class="text-lg sm:text-xl font-extrabold mt-0.5 tracking-tight ${k.color}">${k.value}</p>
+          <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">${k.sub}</p>
+        </div>
+      `).join('');
+    }
+
+    function getFilteredTools() {
+      const q = state.search.trim().toLowerCase();
+      let list = AI_TOOLS.filter(t => {
+        if (state.category !== 'Tất cả' && t.category !== state.category) return false;
+        const entry = getEntryPaidTier(t);
+        const entryUSD = entry ? getTierPriceUSD(entry, state.billing) : 0;
+        if (state.priceFilter === 'free' && !t.hasFree) return false;
+        if (state.priceFilter === 'under15' && !(entry && entryUSD < 15)) return false;
+        if (state.priceFilter === '15to35' && !(entry && entryUSD >= 15 && entryUSD <= 35)) return false;
+        if (state.priceFilter === 'over35' && !(getMaxTier(t).monthly > 35)) return false;
+        if (q) {
+          const hay = [t.name, t.vendor, t.category, t.tagline, ...t.models, t.bestFor].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        const ea = getEntryPaidTier(a) ? getTierPriceUSD(getEntryPaidTier(a)) : 0;
+        const eb = getEntryPaidTier(b) ? getTierPriceUSD(getEntryPaidTier(b)) : 0;
+        if (state.sort === 'priceAsc') return ea - eb;
+        if (state.sort === 'priceDesc') return eb - ea;
+        if (state.sort === 'nameAsc') return a.name.localeCompare(b.name, 'vi');
+        return a.featured - b.featured;
+      });
+      return list;
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === 'Tất cả' ? AI_TOOLS.length : AI_TOOLS.filter(t => t.category === cat).length;
+        const active = state.category === cat;
+        return `
+          <button type="button" data-cat="${cat}"
+            class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white dark:bg-[#121622] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+            }">
+            <span>${cat}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          renderCategoryPills();
+          renderDirectory();
+        });
+      });
+    }
+
+    function renderDirectory() {
+      const list = getFilteredTools();
+      document.getElementById('resultCount').textContent = `Đang hiển thị ${list.length} / ${AI_TOOLS.length} công cụ AI`;
+      const grid = document.getElementById('toolsGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(tool => {
+        const entry = getEntryPaidTier(tool);
+        const maxTier = getMaxTier(tool);
+        const inCompare = state.compareIds.includes(tool.id);
+        const inStack = state.stack.some(s => s.toolId === tool.id);
+        const hasAnnualDiscount = tool.tiers.some(t => t.annual < t.monthly);
+
+        return `
+          <article class="group rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-[#111520] hover:border-indigo-400/80 dark:hover:border-indigo-500/60 p-5 flex flex-col justify-between transition-all shadow-sm hover:shadow-md">
+            <div>
+              <!-- Header -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center font-extrabold text-xs text-white shadow-sm"
+                    style="background: linear-gradient(135deg, ${tool.accent}, ${tool.accent}CC);">
+                    ${tool.monogram}
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="text-base font-bold truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${tool.name}</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${tool.vendor}</p>
+                  </div>
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold border ${
+                  tool.hasFree
+                    ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-500/25'
+                    : 'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-200/70 dark:border-amber-500/25'
+                }">
+                  ${tool.hasFree ? 'Có Free' : 'Trả phí'}
+                </span>
+              </div>
+
+              <!-- Category & Tagline -->
+              <div class="mt-3.5 flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 text-[11px] font-medium">${tool.category}</span>
+                ${hasAnnualDiscount ? `<span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 text-[11px] font-medium">Giảm khi trả năm</span>` : ''}
+              </div>
+              <p class="mt-3 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300/90 leading-relaxed line-clamp-2">${tool.tagline}</p>
+
+              <!-- Model Pills -->
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                ${tool.models.slice(0, 3).map(m => `<span class="px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700/80 text-[10px] font-medium text-slate-500 dark:text-slate-400">${m}</span>`).join('')}
+              </div>
+            </div>
+
+            <!-- Pricing & Actions -->
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+              <div class="flex items-baseline justify-between gap-2 mb-3.5">
+                <div>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400 block">${entry ? 'Gói trả phí từ' : 'Chi phí'}</span>
+                  <span class="text-lg font-extrabold tracking-tight">${entry ? formatTierPrice(entry) : 'Miễn phí'}</span>
+                  ${entry ? `<span class="text-[11px] text-slate-500 dark:text-slate-400">/tháng</span>` : ''}
+                </div>
+                <div class="text-right">
+                  <span class="text-[10px] text-slate-400 block">Gói cao nhất</span>
+                  <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${formatTierPrice(maxTier)}/th</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-action="detail" data-id="${tool.id}"
+                  class="col-span-1 px-2 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-100 text-[11px] font-semibold transition-colors">
+                  Chi tiết
+                </button>
+                <button type="button" data-action="compare" data-id="${tool.id}"
+                  class="col-span-1 px-2 py-2 rounded-xl border text-[11px] font-semibold transition-colors ${
+                    inCompare
+                      ? 'bg-indigo-50 dark:bg-indigo-500/20 border-indigo-400 text-indigo-700 dark:text-indigo-200'
+                      : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-slate-700 dark:text-slate-200'
+                  }">
+                  ${inCompare ? '✓ So sánh' : '+ So sánh'}
+                </button>
+                <button type="button" data-action="stack" data-id="${tool.id}"
+                  class="col-span-1 px-2 py-2 rounded-xl border text-[11px] font-semibold transition-colors ${
+                    inStack
+                      ? 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-400 text-emerald-700 dark:text-emerald-200'
+                      : 'border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-slate-700 dark:text-slate-200'
+                  }">
+                  ${inStack ? '✓ Stack' : '+ Stack'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const { action, id } = btn.dataset;
+          if (action === 'detail') openModal(id);
+          else if (action === 'compare') toggleCompare(id);
+          else if (action === 'stack') toggleStack(id);
+        });
+      });
+    }
+
+    function toggleCompare(id) {
+      const idx = state.compareIds.indexOf(id);
+      const tool = AI_TOOLS.find(t => t.id === id);
+      if (idx >= 0) {
+        state.compareIds.splice(idx, 1);
+        showToast(`Đã bỏ ${tool.name} khỏi bảng so sánh`);
+      } else {
+        if (state.compareIds.length >= 4) {
+          showToast('Tối đa 4 công cụ trong bảng so sánh');
+          return;
+        }
+        state.compareIds.push(id);
+        showToast(`Đã thêm ${tool.name} vào bảng so sánh`);
+      }
+      updateGlobalToggles();
+      renderDirectory();
+      renderCompare();
+    }
+
+    function toggleStack(id) {
+      const idx = state.stack.findIndex(s => s.toolId === id);
+      const tool = AI_TOOLS.find(t => t.id === id);
+      if (idx >= 0) {
+        state.stack.splice(idx, 1);
+        showToast(`Đã bỏ ${tool.name} khỏi Dự toán Stack`);
+      } else {
+        const defaultIdx = Math.max(0, tool.tiers.findIndex(t => t.monthly > 0));
+        state.stack.push({ toolId: id, tierIndex: defaultIdx, seats: 1 });
+        showToast(`Đã thêm ${tool.name} vào Dự toán Stack`);
+      }
+      updateGlobalToggles();
+      renderDirectory();
+      renderCalculator();
+    }
+
+    function renderCompare() {
+      const select = document.getElementById('addCompareSelect');
+      const available = AI_TOOLS.filter(t => !state.compareIds.includes(t.id));
+      select.innerHTML = available.length
+        ? available.map(t => `<option value="${t.id}">${t.name} (${t.category})</option>`).join('')
+        : '<option value="">Đã chọn tối đa hoặc hết công cụ</option>';
+
+      const container = document.getElementById('compareContainer');
+      const tools = state.compareIds.map(id => AI_TOOLS.find(t => t.id === id)).filter(Boolean);
+
+      if (tools.length === 0) {
+        container.innerHTML = `
+          <div class="p-12 text-center">
+            <p class="text-sm font-semibold">Chưa có công cụ nào trong bảng so sánh</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Chọn công cụ ở trên hoặc dùng các bộ gợi ý nhanh (Bộ LLM, Bộ Lập trình, Bộ Sáng tạo).</p>
+          </div>
+        `;
+        return;
+      }
+
+      const rows = [
+        { label: 'Hãng phát triển', render: t => `<span class="font-medium">${t.vendor}</span>` },
+        { label: 'Danh mục', render: t => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-medium">${t.category}</span>` },
+        { label: 'Bản miễn phí', render: t => t.hasFree ? `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">✓ Có (${formatMoney(0)})</span>` : `<span class="text-rose-500 font-semibold">✗ Không</span>` },
+        { label: 'Gói trả phí khởi điểm', render: t => {
+            const e = getEntryPaidTier(t);
+            return e ? `<span class="font-bold text-indigo-600 dark:text-indigo-400">${formatTierPrice(e)}/th</span><br><span class="text-[11px] text-slate-400">${e.name}</span>` : 'Miễn phí';
+          }
+        },
+        { label: 'Gói cao nhất cá nhân', render: t => {
+            const m = getMaxTier(t);
+            return `<span class="font-bold">${formatTierPrice(m)}/th</span><br><span class="text-[11px] text-slate-400">${m.name}</span>`;
+          }
+        },
+        { label: 'Mô hình nổi bật', render: t => `<div class="flex flex-wrap gap-1">${t.models.map(m => `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-[10px]">${m}</span>`).join('')}</div>` },
+        { label: 'Số lượng gói giá', render: t => `${t.tiers.length} bậc (${t.tiers.map(x => x.name).join(', ')})` },
+        { label: 'Phù hợp nhất cho', render: t => `<span class="text-xs leading-relaxed">${t.bestFor}</span>` },
+        { label: 'Lưu ý & Bản quyền', render: t => `<span class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">${t.commercial}</span>` },
+        { label: 'Trang giá chính thức', render: t => `<a href="${t.officialUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 hover:underline font-semibold text-xs">Mở trang giá ↗</a>` }
+      ];
+
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+              <th class="p-4 text-xs font-semibold text-slate-500 dark:text-slate-400 w-44">Tiêu chí</th>
+              ${tools.map(t => `
+                <th class="p-4 align-top">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-bold text-white" style="background:${t.accent}">${t.monogram}</div>
+                      <span class="font-bold text-sm">${t.name}</span>
+                    </div>
+                    <button type="button" data-rm-cmp="${t.id}" class="p-1 rounded-md hover:bg-rose-100 dark:hover:bg-rose-900/40 text-slate-400 hover:text-rose-500" title="Bỏ ${t.name}">✕</button>
+                  </div>
+                </th>
+              `).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70 text-xs">
+            ${rows.map(r => `
+              <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/20">
+                <td class="p-4 font-semibold text-slate-500 dark:text-slate-400 align-top">${r.label}</td>
+                ${tools.map(t => `<td class="p-4 align-top">${r.render(t)}</td>`).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      container.querySelectorAll('[data-rm-cmp]').forEach(btn => {
+        btn.addEventListener('click', () => toggleCompare(btn.dataset.rmCmp));
+      });
+    }
+
+    function renderCalculator() {
+      const addSelect = document.getElementById('addStackSelect');
+      const notInStack = AI_TOOLS.filter(t => !state.stack.some(s => s.toolId === t.id));
+      addSelect.innerHTML = notInStack.length
+        ? notInStack.map(t => `<option value="${t.id}">${t.name} — ${t.category}</option>`).join('')
+        : '<option value="">Đã thêm toàn bộ 15 công cụ</option>';
+
+      const container = document.getElementById('stackItemsContainer');
+      if (state.stack.length === 0) {
+        container.innerHTML = `<div class="p-10 text-center text-xs text-slate-500 dark:text-slate-400">Chưa có công cụ nào. Thêm ở bên dưới hoặc chọn một bộ preset phía trên.</div>`;
+      } else {
+        container.innerHTML = state.stack.map((item, idx) => {
+          const tool = AI_TOOLS.find(t => t.id === item.toolId);
+          if (!tool) return '';
+          const tier = tool.tiers[item.tierIndex] || tool.tiers[0];
+          const unitMonthly = state.currency === 'VND' ? getTierPriceVND(tier, state.billing) : getTierPriceUSD(tier, state.billing);
+          const subtotal = unitMonthly * item.seats;
+
+          return `
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-lg shrink-0 flex items-center justify-center text-[10px] font-bold text-white" style="background:${tool.accent}">${tool.monogram}</div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold truncate">${tool.name}</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">${tool.category}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                <select data-stk-tier="${idx}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs font-medium max-w-[200px]">
+                  ${tool.tiers.map((t, ti) => `<option value="${ti}" ${ti === item.tierIndex ? 'selected' : ''}>${t.name} (${formatTierPrice(t)}/th)</option>`).join('')}
+                </select>
+                <div class="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-900 overflow-hidden">
+                  <button type="button" data-stk-dec="${idx}" class="px-2 py-1 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-800">-</button>
+                  <span class="px-2 text-xs font-semibold min-w-[2rem] text-center">${item.seats}</span>
+                  <button type="button" data-stk-inc="${idx}" class="px-2 py-1 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-800">+</button>
+                </div>
+                <span class="text-xs font-bold min-w-[84px] text-right">${formatMoney(subtotal)}</span>
+                <button type="button" data-stk-rm="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40" title="Xóa">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-stk-tier]').forEach(sel => {
+          sel.addEventListener('change', e => {
+            state.stack[Number(sel.dataset.stkTier)].tierIndex = Number(e.target.value);
+            renderCalculator();
+          });
+        });
+        container.querySelectorAll('[data-stk-dec]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.stkDec);
+            state.stack[i].seats = Math.max(1, state.stack[i].seats - 1);
+            renderCalculator();
+          });
+        });
+        container.querySelectorAll('[data-stk-inc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.stkInc);
+            state.stack[i].seats = Math.min(50, state.stack[i].seats + 1);
+            renderCalculator();
+          });
+        });
+        container.querySelectorAll('[data-stk-rm]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.stack.splice(Number(btn.dataset.stkRm), 1);
+            updateGlobalToggles();
+            renderDirectory();
+            renderCalculator();
+          });
+        });
+      }
+
+      // Compute totals
+      let totalMonthlyUSD = 0, totalMonthlyVND = 0;
+      let totalFullYearlyUSD = 0, totalAnnualYearlyUSD = 0;
+      const byCat = {};
+
+      state.stack.forEach(item => {
+        const tool = AI_TOOLS.find(t => t.id === item.toolId);
+        if (!tool) return;
+        const tier = tool.tiers[item.tierIndex] || tool.tiers[0];
+        const mUSD = getTierPriceUSD(tier, state.billing) * item.seats;
+        const mVND = getTierPriceVND(tier, state.billing) * item.seats;
+        totalMonthlyUSD += mUSD;
+        totalMonthlyVND += mVND;
+        totalFullYearlyUSD += getTierPriceUSD(tier, 'monthly') * 12 * item.seats;
+        totalAnnualYearlyUSD += getTierPriceUSD(tier, 'annual') * 12 * item.seats;
+
+        const val = state.currency === 'VND' ? mVND : mUSD;
+        byCat[tool.category] = (byCat[tool.category] || 0) + val;
+      });
+
+      const savingsUSD = Math.max(0, totalFullYearlyUSD - totalAnnualYearlyUSD);
+      const savingsDisplay = state.currency === 'VND'
+        ? formatMoney(savingsUSD * FX_USD_VND, 'VND')
+        : formatMoney(savingsUSD, 'USD');
+
+      document.getElementById('stackTotalMonthly').textContent = state.currency === 'VND'
+        ? formatMoney(totalMonthlyVND, 'VND')
+        : formatMoney(totalMonthlyUSD, 'USD');
+      document.getElementById('stackTotalMonthlyAlt').textContent = state.currency === 'VND'
+        ? `≈ ${formatMoney(totalMonthlyUSD, 'USD')} / tháng`
+        : `≈ ${formatMoney(totalMonthlyVND, 'VND')} / tháng`;
+      document.getElementById('stackTotalYearly').textContent = state.currency === 'VND'
+        ? formatMoney(totalMonthlyVND * 12, 'VND')
+        : formatMoney(totalMonthlyUSD * 12, 'USD');
+      document.getElementById('stackAnnualSavings').textContent = savingsDisplay;
+
+      // Render crisp SVG Donut for Stack breakdown (works offline, never blank)
+      renderDonutSVG('stackChartBox', byCat, {
+        valueFormatter: v => formatMoney(v),
+        centerLabel: 'Tổng nhóm',
+        centerValue: `${Object.keys(byCat).length}`
+      });
+    }
+
+    function renderDonutSVG(containerId, dataMap, opts = {}) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const palette = ['#6366f1', '#10b981', '#06b6d4', '#f59e0b', '#ec4899', '#8b5cf6', '#14b8a6', '#64748b'];
+      const entries = Object.entries(dataMap).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+      const total = entries.reduce((sum, [, v]) => sum + v, 0);
+
+      if (!entries.length || total <= 0) {
+        box.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">Chưa có dữ liệu để vẽ biểu đồ</div>`;
+        return;
+      }
+
+      const size = 168;
+      const stroke = 24;
+      const r = (size - stroke) / 2;
+      const c = 2 * Math.PI * r;
+      let offset = 0;
+
+      const segments = entries.map(([label, val], i) => {
+        const frac = val / total;
+        const dash = frac * c;
+        const color = palette[i % palette.length];
+        const seg = `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-dasharray="${dash} ${c}" stroke-dashoffset="${-offset}" stroke-linecap="butt"><title>${label}: ${opts.valueFormatter ? opts.valueFormatter(val) : val} (${Math.round(frac * 100)}%)</title></circle>`;
+        offset += dash;
+        return seg;
+      }).join('');
+
+      const legend = entries.map(([label, val], i) => {
+        const color = palette[i % palette.length];
+        const pct = Math.round((val / total) * 100);
+        const valText = opts.valueFormatter ? opts.valueFormatter(val) : val;
+        return `
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${color}"></span>
+              <span class="truncate text-slate-700 dark:text-slate-300 font-medium">${label}</span>
+            </div>
+            <span class="shrink-0 text-slate-500 dark:text-slate-400 font-semibold">${valText} <span class="text-[10px] font-normal">(${pct}%)</span></span>
+          </div>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="flex flex-col items-center gap-4">
+          <div class="relative" style="width:${size}px;height:${size}px;">
+            <svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" class="-rotate-90">
+              <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" class="stroke-slate-100 dark:stroke-slate-800" stroke-width="${stroke}" />
+              ${segments}
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+              <span class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">${opts.centerLabel || 'Tổng'}</span>
+              <span class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">${opts.centerValue || total}</span>
+            </div>
+          </div>
+          <div class="w-full space-y-2">${legend}</div>
+        </div>
+      `;
+    }
+
+    function renderAnalytics() {
+      document.getElementById('analyticsUnitLabel').textContent = `${state.currency} / tháng (${state.billing === 'annual' ? 'trả năm' : 'trả tháng'})`;
+
+      const toolsWithPaid = AI_TOOLS
+        .filter(t => getEntryPaidTier(t))
+        .map(t => {
+          const e = getEntryPaidTier(t);
+          const m = getMaxTier(t);
+          const entryVal = state.currency === 'VND' ? getTierPriceVND(e) : getTierPriceUSD(e);
+          const maxVal = state.currency === 'VND' ? getTierPriceVND(m) : getTierPriceUSD(m);
+          return { tool: t, entryName: e.name, maxName: m.name, entryVal, maxVal };
+        })
+        .sort((a, b) => b.maxVal - a.maxVal);
+
+      const globalMax = Math.max(...toolsWithPaid.map(x => x.maxVal), 1);
+
+      const priceBox = document.getElementById('priceCompareChartBox');
+      if (priceBox) {
+        priceBox.innerHTML = `
+          <div class="flex flex-wrap items-center gap-4 text-xs mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm bg-indigo-500"></span>
+              <span class="text-slate-600 dark:text-slate-300 font-medium">Gói trả phí khởi điểm</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm bg-cyan-500"></span>
+              <span class="text-slate-600 dark:text-slate-300 font-medium">Gói cá nhân cao nhất</span>
+            </div>
+          </div>
+          <div class="space-y-3.5">
+            ${toolsWithPaid.map(item => {
+              const entryPct = Math.max(2, (item.entryVal / globalMax) * 100);
+              const maxPct = Math.max(2, (item.maxVal / globalMax) * 100);
+              return `
+                <div class="group">
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-5 h-5 rounded-md flex items-center justify-center text-[8px] font-extrabold text-white shrink-0" style="background:${item.tool.accent}">${item.tool.monogram}</span>
+                      <span class="font-bold text-slate-800 dark:text-slate-100 truncate">${item.tool.name}</span>
+                      <span class="hidden sm:inline text-[10px] text-slate-400">(${item.tool.category})</span>
+                    </div>
+                    <div class="shrink-0 text-[11px] font-semibold flex items-center gap-2">
+                      <span class="text-indigo-600 dark:text-indigo-400">${formatMoney(item.entryVal)}</span>
+                      <span class="text-slate-300 dark:text-slate-600">→</span>
+                      <span class="text-cyan-600 dark:text-cyan-400">${formatMoney(item.maxVal)}</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800/80 overflow-hidden" title="${item.tool.name} - ${item.entryName}: ${formatMoney(item.entryVal)}/tháng">
+                      <div class="h-full rounded-full bg-indigo-500 transition-all duration-300" style="width:${entryPct.toFixed(1)}%"></div>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800/80 overflow-hidden" title="${item.tool.name} - ${item.maxName}: ${formatMoney(item.maxVal)}/tháng">
+                      <div class="h-full rounded-full bg-cyan-500 transition-all duration-300" style="width:${maxPct.toFixed(1)}%"></div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      const catCounts = {};
+      AI_TOOLS.forEach(t => { catCounts[t.category] = (catCounts[t.category] || 0) + 1; });
+      renderDonutSVG('categoryDistChartBox', catCounts, {
+        valueFormatter: v => `${v} AI`,
+        centerLabel: 'Nền tảng',
+        centerValue: `${AI_TOOLS.length}`
+      });
+    }
+
+    function openModal(id) {
+      const tool = AI_TOOLS.find(t => t.id === id);
+      if (!tool) return;
+      const inCompare = state.compareIds.includes(tool.id);
+      const inStack = state.stack.some(s => s.toolId === tool.id);
+
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `
+        <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center font-extrabold text-sm text-white shadow-sm shrink-0" style="background:${tool.accent}">${tool.monogram}</div>
+            <div>
+              <h2 id="modalTitle" class="text-xl font-extrabold tracking-tight">${tool.name}</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${tool.vendor} • ${tool.category}</p>
+            </div>
+          </div>
+          <button id="closeModalBtn" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-white" aria-label="Đóng">✕</button>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${tool.tagline}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-500/10 border border-emerald-200/60 dark:border-emerald-500/20">
+              <p class="font-bold text-emerald-700 dark:text-emerald-300 mb-2">Ưu điểm nổi bật</p>
+              <ul class="space-y-1.5 text-slate-700 dark:text-slate-300">
+                ${tool.pros.map(p => `<li>• ${p}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/60 dark:bg-amber-500/10 border border-amber-200/60 dark:border-amber-500/20">
+              <p class="font-bold text-amber-700 dark:text-amber-300 mb-2">Lưu ý & Giới hạn</p>
+              <ul class="space-y-1.5 text-slate-700 dark:text-slate-300">
+                ${tool.cons.map(c => `<li>• ${c}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-bold mb-3">Bảng giá chi tiết (${state.billing === 'annual' ? 'Quy đổi trả năm' : 'Thanh toán hàng tháng'} • ${state.currency})</h3>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800">
+                    <th class="px-4 py-2.5 font-semibold">Tên gói</th>
+                    <th class="px-4 py-2.5 font-semibold">Chi phí / tháng</th>
+                    <th class="px-4 py-2.5 font-semibold">Chi tiết / Hạn mức chính</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                  ${tool.tiers.map(t => `
+                    <tr>
+                      <td class="px-4 py-3 font-bold whitespace-nowrap">${t.name}</td>
+                      <td class="px-4 py-3 font-semibold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">${formatTierPrice(t)}</td>
+                      <td class="px-4 py-3 text-slate-600 dark:text-slate-300">${t.notes}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex flex-wrap gap-2">
+              <button id="modalCompareBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-xs font-semibold transition-colors">
+                ${inCompare ? '✓ Đang trong So sánh' : '+ Thêm vào So sánh'}
+              </button>
+              <button id="modalStackBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-xs font-semibold transition-colors">
+                ${inStack ? '✓ Đang trong Stack' : '+ Thêm vào Dự toán Stack'}
+              </button>
+            </div>
+            <a href="${tool.officialUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors">
+              Mở trang giá chính thức ↗
+            </a>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('modalCompareBtn').addEventListener('click', () => { toggleCompare(tool.id); openModal(tool.id); });
+      document.getElementById('modalStackBtn').addEventListener('click', () => { toggleStack(tool.id); openModal(tool.id); });
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function exportCSV() {
+      const list = getFilteredTools();
+      const header = ['Tên AI', 'Hãng', 'Danh mục', 'Có Free', 'Gói khởi điểm (USD/tháng)', 'Gói cao nhất (USD/tháng)', 'Gói VNĐ khởi điểm ước tính', 'Công dụng chính', 'Link chính thức'];
+      const rows = list.map(t => {
+        const e = getEntryPaidTier(t);
+        const m = getMaxTier(t);
+        return [
+          t.name,
+          t.vendor,
+          t.category,
+          t.hasFree ? 'Có' : 'Không',
+          e ? getTierPriceUSD(e, state.billing) : 0,
+          getTierPriceUSD(m, state.billing),
+          e ? getTierPriceVND(e, state.billing) : 0,
+          `"${t.tagline.replace(/"/g, '""')}"`,
+          t.officialUrl
+        ].join(',');
+      });
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ai_index_pro_2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Đã xuất ${list.length} công cụ AI ra file CSV`);
+    }
+
+    function renderAll() {
+      applyTheme();
+      updateGlobalToggles();
+      updateTabsUI();
+      renderKPIs();
+      renderCategoryPills();
+      renderDirectory();
+      renderCompare();
+      renderCalculator();
+      if (state.tab === 'analytics') renderAnalytics();
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    // Event Bindings
+    document.getElementById('brandHomeBtn').addEventListener('click', () => { state.tab = 'directory'; updateTabsUI(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        updateTabsUI();
+        if (state.tab === 'analytics') renderAnalytics();
+        if (state.tab === 'calculator') renderCalculator();
+      });
+    });
+
+    document.getElementById('heroCompareBtn').addEventListener('click', () => { state.tab = 'compare'; updateTabsUI(); });
+    document.getElementById('heroExportBtn').addEventListener('click', exportCSV);
+
+    document.getElementById('currUSD').addEventListener('click', () => { state.currency = 'USD'; savePrefs(); renderAll(); });
+    document.getElementById('currVND').addEventListener('click', () => { state.currency = 'VND'; savePrefs(); renderAll(); });
+    ['billMonthly', 'billMonthlyMob'].forEach(id => document.getElementById(id).addEventListener('click', () => { state.billing = 'monthly'; savePrefs(); renderAll(); }));
+    ['billAnnual', 'billAnnualMob'].forEach(id => document.getElementById(id).addEventListener('click', () => { state.billing = 'annual'; savePrefs(); renderAll(); }));
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      savePrefs();
+      renderAll();
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    searchInput.addEventListener('input', e => {
+      state.search = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.search);
+      renderDirectory();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      state.search = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderDirectory();
+    });
+
+    document.getElementById('priceFilter').addEventListener('change', e => { state.priceFilter = e.target.value; renderDirectory(); });
+    document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderDirectory(); });
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.search = '';
+      state.category = 'Tất cả';
+      state.priceFilter = 'all';
+      state.sort = 'featured';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      document.getElementById('priceFilter').value = 'all';
+      document.getElementById('sortSelect').value = 'featured';
+      renderCategoryPills();
+      renderDirectory();
+    });
+
+    document.getElementById('addCompareBtn').addEventListener('click', () => {
+      const val = document.getElementById('addCompareSelect').value;
+      if (val) toggleCompare(val);
+    });
+    document.getElementById('clearCompareBtn').addEventListener('click', () => {
+      state.compareIds = [];
+      updateGlobalToggles();
+      renderDirectory();
+      renderCompare();
+    });
+    document.querySelectorAll('.preset-cmp-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.compareIds = [...PRESET_COMPARE[btn.dataset.presetCompare]];
+        updateGlobalToggles();
+        renderDirectory();
+        renderCompare();
+        showToast('Đã áp dụng bộ so sánh mẫu');
+      });
+    });
+
+    document.getElementById('addStackBtn').addEventListener('click', () => {
+      const val = document.getElementById('addStackSelect').value;
+      if (val) toggleStack(val);
+    });
+    document.getElementById('clearStackBtn').addEventListener('click', () => {
+      state.stack = [];
+      updateGlobalToggles();
+      renderDirectory();
+      renderCalculator();
+    });
+    document.querySelectorAll('.preset-stk-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.stack = PRESET_STACK[btn.dataset.presetStack].map(x => ({ ...x }));
+        updateGlobalToggles();
+        renderDirectory();
+        renderCalculator();
+        showToast('Đã áp dụng Stack mẫu');
+      });
+    });
+
+    document.getElementById('detailModal').addEventListener('click', e => {
+      if (e.target.id === 'detailModal') closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Init
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
